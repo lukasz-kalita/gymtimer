@@ -524,8 +524,8 @@ function render(t) {
   const exI = idx % PER_ROUND;
   const ex = list[exI];
   const nIdx = idx + 1;
-  // Od pierwszego piknięcia (ostatnie 4 s minuty) pokazujemy już następne ćwiczenie
-  const preview = phase === "work" && secs <= 4 && nIdx < ROUNDS * PER_ROUND;
+  // W ostatnich 10 s minuty pokazujemy już następne ćwiczenie
+  const preview = phase === "work" && secs <= 10 && nIdx < ROUNDS * PER_ROUND;
   const shown = preview ? list[nIdx % PER_ROUND] : ex;
 
   $("nowAnim").dataset.anim = shown.name;
